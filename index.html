@@ -9,13 +9,16 @@
     font-family: Arial, sans-serif;
   }
 
-  /* Three images per row */
-  .image-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 300px);
-    gap: 15px;
-    justify-content: center;
-  }
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  gap: 15px;
+  justify-content: center;
+}
+
+.image-grid a:last-child {
+  grid-column: 2;
+}
 
   /* Fixed 300 x 300 image containers */
   .hover-container {
