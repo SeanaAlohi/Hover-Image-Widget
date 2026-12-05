@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -5,28 +6,40 @@
   body { 
     margin: 0; 
     padding: 0; 
-    overflow: hidden; 
-    font-family: Arial, sans-serif; /* Change to match your site font */
+    font-family: Arial, sans-serif;
   }
+
+  /* Three images per row */
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 300px);
+    gap: 15px;
+    justify-content: center;
+  }
+
+  /* Fixed 300 x 300 image containers */
   .hover-container {
     position: relative;
-    display: inline-block;
-    width: 100%;
-    max-width: 500px; /* Adjust to fit your layout */
+    width: 300px;
+    height: 300px;
+    overflow: hidden;
   }
+
   .hover-container img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
   }
-  /* Pink overlay + centered text container */
+
+  /* Pink overlay + centered text */
   .overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(255, 182, 193, 0.5); /* Light pink at 75% opacity for readability */
+    background-color: rgba(255, 182, 193, 0.5);
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
     display: flex;
@@ -36,83 +49,106 @@
     padding: 20px;
     box-sizing: border-box;
   }
+
   .hover-container:hover .overlay {
     opacity: 1;
   }
+
   /* Text styling and subtle pop-up motion */
   .overlay-text {
-    color: #333333; /* Dark gray text for high contrast against light pink */
+    color: #333333;
     font-size: 20px;
-    transform: translateY(10px); /* Starts slightly lower */
+    transform: translateY(10px);
     transition: transform 0.3s ease-in-out;
   }
+
   .hover-container:hover .overlay-text {
-    transform: translateY(0); /* Glides up into place on hover */
+    transform: translateY(0);
   }
+
+  /* Responsive layout for smaller screens */
+  @media (max-width: 950px) {
+    .image-grid {
+      grid-template-columns: repeat(2, 300px);
+    }
+  }
+
+  @media (max-width: 630px) {
+    .image-grid {
+      grid-template-columns: 300px;
+    }
+  }
+
 </style>
 </head>
 <body>
 
-<a href="https://sites.google.com/view/seanalanias/mahi-ai?authuser=0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-  <div class="hover-container">
-    <img src="Taro-py copy.jpg" alt="Hover Image">
-    <div class="overlay">
-      <div class="overlay-text">Mahi 'ai (farmer) photo documentation</div>
-    </div>
-  </div>
-</a>
-  <a href="https://sites.google.com/view/seanalanias/printmaking?authuser=0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-  <div class="hover-container">
-    <img src="IMG_5525 copy.jpeg" alt="Hover Image">
-    <div class="overlay">
-      <div class="overlay-text">Prints</div>
-    </div>
-  </div>
-</a>
+<div class="image-grid">
 
-  <a href="https://sites.google.com/view/seanalanias/hoomaha?authuser=0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-  <div class="hover-container">
-    <img src="full_room copy.jpg" alt="Hover Image">
-    <div class="overlay">
-      <div class="overlay-text">Ho'omaha (rest), Senior Thesis Exhibition. Defining what "rest" means to me. </div>
+  <a href="https://sites.google.com/view/seanalanias/mahi-ai?authuser=0" target="_blank" rel="noopener noreferrer">
+    <div class="hover-container">
+      <img src="Taro-py copy.jpg" alt="Mahi 'ai photo documentation">
+      <div class="overlay">
+        <div class="overlay-text">Mahi 'ai (farmer) photo documentation</div>
+      </div>
     </div>
-  </div>
-</a>
+  </a>
 
-  <a href="https://sites.google.com/view/seanalanias/photography?authuser=0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-  <div class="hover-container">
-    <img src="Bound_I copy.jpg" alt="Hover Image">
-    <div class="overlay">
-      <div class="overlay-text">Bound photography series</div>
+  <a href="https://sites.google.com/view/seanalanias/printmaking?authuser=0" target="_blank" rel="noopener noreferrer">
+    <div class="hover-container">
+      <img src="IMG_5525 copy.jpeg" alt="Prints">
+      <div class="overlay">
+        <div class="overlay-text">Prints</div>
+      </div>
     </div>
-  </div>
-</a>
-    <a href="https://sites.google.com/view/seanalanias/photograms?authuser=0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-  <div class="hover-container">
-    <img src="Photograms_4 copy.jpg" alt="Hover Image">
-    <div class="overlay">
-      <div class="overlay-text">Photograms</div>
-    </div>
-  </div>
-</a>
-<a href="https://sites.google.com/view/seanalanias/mixed-media-paintings?authuser=0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-  <div class="hover-container">
-    <img src="The Peoples Queen copy.jpeg" alt="Hover Image">
-    <div class="overlay">
-      <div class="overlay-text">Mixed media paintings</div>
-    </div>
-  </div>
-</a>
-  <a href="https://sites.google.com/view/seanalanias/sculptures?authuser=0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-  <div class="hover-container">
-    <img src="Can I Be Real With You_I copy.jpg" alt="Hover Image">
-    <div class="overlay">
-      <div class="overlay-text">Sculptures</div>
-    </div>
-  </div>
-</a>
-  
+  </a>
 
+  <a href="https://sites.google.com/view/seanalanias/hoomaha?authuser=0" target="_blank" rel="noopener noreferrer">
+    <div class="hover-container">
+      <img src="full_room copy.jpg" alt="Ho'omaha exhibition">
+      <div class="overlay">
+        <div class="overlay-text">Ho'omaha (rest), Senior Thesis Exhibition. Defining what "rest" means to me.</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="https://sites.google.com/view/seanalanias/photography?authuser=0" target="_blank" rel="noopener noreferrer">
+    <div class="hover-container">
+      <img src="Bound_I copy.jpg" alt="Bound photography series">
+      <div class="overlay">
+        <div class="overlay-text">Bound photography series</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="https://sites.google.com/view/seanalanias/photograms?authuser=0" target="_blank" rel="noopener noreferrer">
+    <div class="hover-container">
+      <img src="Photograms_4 copy.jpg" alt="Photograms">
+      <div class="overlay">
+        <div class="overlay-text">Photograms</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="https://sites.google.com/view/seanalanias/mixed-media-paintings?authuser=0" target="_blank" rel="noopener noreferrer">
+    <div class="hover-container">
+      <img src="The Peoples Queen copy.jpeg" alt="Mixed media paintings">
+      <div class="overlay">
+        <div class="overlay-text">Mixed media paintings</div>
+      </div>
+    </div>
+  </a>
+
+  <a href="https://sites.google.com/view/seanalanias/sculptures?authuser=0" target="_blank" rel="noopener noreferrer">
+    <div class="hover-container">
+      <img src="Can I Be Real With You_I copy.jpg" alt="Sculptures">
+      <div class="overlay">
+        <div class="overlay-text">Sculptures</div>
+      </div>
+    </div>
+  </a>
+
+</div>
 
 </body>
 </html>
